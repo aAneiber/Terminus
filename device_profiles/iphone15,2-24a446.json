@@ -1,0 +1,72 @@
+{
+  "addresses": {
+    "bulk_read_ack_control_base": "0xfffffff00aca0118",
+    "bulk_read_ack_data_base": "0xfffffff00ad2d7f0",
+    "bulk_read_control_base": "0xfffffff00aca01e0",
+    "bulk_read_data_base": "0xfffffff00ad2d8ec",
+    "host_vm_info64_control_base": "0xfffffff00aca00f0",
+    "host_vm_info64_data_base": "0xfffffff00ad2d650",
+    "host_vm_info64_size": "0x1a0",
+    "image_size": "0x3e9c000",
+    "scratch_base": "0xfffffff00ad6d000",
+    "scratch_size": "0x3000",
+    "static_kernel_base": "0xfffffff00700c000",
+    "text_exec_base": "0xfffffff00a164000",
+    "text_exec_probe_size": "0x100000",
+    "trace_ring_base": "0xfffffff00ae66050",
+    "trace_ring_counter": "0xfffffff00ae7e050"
+  },
+  "ane_interface": "com.apple.driver.AppleH11ANEInterface",
+  "build": "24A446",
+  "evidence": {
+    "bulk_flavor_3_table_index": 7,
+    "bulk_flavor_5_table_index": 2,
+    "capabilities": "0xfef",
+    "exact_bind_vector_offset": "0x160",
+    "graphics_data_base": "0xfffffff00ae61628",
+    "graphics_data_size": "0x1ca48",
+    "host_cache_counts": {
+      "bulk": 4,
+      "host_vm_info64": 104,
+      "read_ack": 12
+    },
+    "host_stats_signature": "0xfffffff00a1aca28",
+    "host_stats_variant": "umull",
+    "hwx_cpu_subtype": 6,
+    "hwx_compiler_arch": "h15",
+    "hwx_clone_mlir_token": "h15g",
+    "read_context_planes": [
+      251,
+      252
+    ],
+    "read_post_object_link_offset": "0x2710",
+    "read_sink_planes": [
+      237,
+      238
+    ],
+    "read_template": "read_s6_template",
+    "scratch_derivation": "data-pad; final 0x3000 bytes of the writable __DATA linker padding, no static references",
+    "trace_counter_offset": "0x1ca28",
+    "trace_ring_offset": "0x4a28",
+    "write_max_saved_register": "x24",
+    "write_sink_planes": [
+      93,
+      94
+    ],
+    "zero_map_count": 1,
+    "zero_template": "zero_s6_template"
+  },
+  "firmware": {
+    "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/5ea9a343-0bef-4b52-a7d9-3d72742c3d2f/iPhone15%2C2_27.0.1_24A446_Restore.ipsw"
+  },
+  "kernel_sha256": "21a5fb87331651900521616a94e0222f4ff8e6ed53af6679bea3a1f440271abb",
+  "machine": "iPhone15,2",
+  "notes": [
+    "Statically derived with tools/offsetfinder2 from the exact iPhone15,2 27.0.1 (24A446) fileset kernelcache; kernel addresses cross-checked with tools/target_profile.py.",
+    "hwxCPUSubtype 6 has no native carrier: read_s6_template and zero_s6_template are compiler-generated, and write_max/write_exact6 are subtype-7 templates retargeted to 6.  Carrier admission and the kernel proof still need a hardware run on the device.",
+    "If the direct loader returns error 59 / bad program image, the target needs the compiler-clone transport with arch h15 and clone MLIR token h15g."
+  ],
+  "schema": 1,
+  "status": "candidate",
+  "templates_validated": false
+}

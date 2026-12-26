@@ -1,0 +1,76 @@
+name: build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - iphone15,2-24A446
+
+jobs:
+  build:
+    runs-on: xcode-27
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Select Xcode 27.2
+        run: |
+          if [ -d /Applications/Xcode_27.2.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.2.app
+          fi
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos
+
+      - name: Static audits
+        run: |
+          python3 tests/audit_static.py
+          python3 demo/tests/audit_static.py
+
+      - name: Build Terminus (unsigned)
+        run: |
+          xcodebuild \
+            -project Terminus.xcodeproj \
+            -target Terminus \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/Terminus \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Build Demo (unsigned)
+        run: |
+          xcodebuild \
+            -project demo/Demo.xcodeproj \
+            -target Demo \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/Demo \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned apps
+        run: |
+          set -euxo pipefail
+          mkdir -p out
+          cd build/Terminus/Build/Products/Release-iphoneos
+          zip -qry "$GITHUB_WORKSPACE/out/Terminus-unsigned.zip" Terminus.app
+          cd "$GITHUB_WORKSPACE/build/Demo/Build/Products/Release-iphoneos"
+          zip -qry "$GITHUB_WORKSPACE/out/Demo-unsigned.zip" Demo.app
+          ls -la "$GITHUB_WORKSPACE/out"
+
+      - name: Upload Terminus artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Terminus-unsigned
+          path: out/Terminus-unsigned.zip
+
+      - name: Upload Demo artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Demo-unsigned
+          path: out/Demo-unsigned.zip

@@ -2188,12 +2188,11 @@ int rc_run(void (^progress)(NSInteger stage))
         return -1;
     }
 
-    // String table: the @2x logo's absolute path plus animation keys.
+    // String table: the @2x meme's absolute path plus animation keys.
     NSString *imgPath =
-        [[NSBundle mainBundle] pathForResource:@"revealer_squircle"
-                                        ofType:@"png"];
+        [[NSBundle mainBundle] pathForResource:@"meme" ofType:@"jpg"];
     if (!imgPath.length) {
-        NSLog(@"[rc] demo: revealer_squircle.png missing from the app bundle");
+        NSLog(@"[rc] demo: meme.jpg missing from the app bundle");
         return -1;
     }
     char table[RC_TABLE_MAX] = {0};
@@ -2285,8 +2284,8 @@ int rc_run(void (^progress)(NSInteger stage))
     }
     NSLog(@"[rc] demo: path=%#llx img=%#llx", pathStr, img);
     if (!img) goto out;
-    // The bundled PNG is 200x200 pixels: load it as a 2x image so the view
-    // is 100x100 points and the sprite is crisp on a 2x display.
+    // The bundled meme is 736x736 pixels: load it as a 2x image so the view
+    // is 368x368 points and the picture is crisp on a 3x display.
     if (imgCls) {
         uint64_t cg = rc_msg(&s, img, "CGImage", 0, 0, 0, 0, 0);
         if (cg) {
