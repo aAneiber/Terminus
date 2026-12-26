@@ -9,16 +9,13 @@ on:
 
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: macos-26
     steps:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Select Xcode 27.2
+      - name: Select Xcode
         run: |
-          if [ -d /Applications/Xcode_27.2.app ]; then
-            sudo xcode-select -s /Applications/Xcode_27.2.app
-          fi
           xcodebuild -version
           xcodebuild -showsdks | grep -i iphoneos
 
@@ -38,6 +35,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            IPHONEOS_DEPLOYMENT_TARGET=26.0 \
             build
 
       - name: Build Demo (unsigned)
@@ -51,6 +49,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            IPHONEOS_DEPLOYMENT_TARGET=26.0 \
             build
 
       - name: Package unsigned apps
